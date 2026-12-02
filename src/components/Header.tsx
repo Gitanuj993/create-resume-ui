@@ -2,8 +2,6 @@ import React from 'react';
 import { 
   FileText, 
   Check, 
-  Eye, 
-  EyeOff, 
   RotateCcw, 
   Sparkles
 } from 'lucide-react';
@@ -12,8 +10,6 @@ interface HeaderProps {
   resumeTitle: string;
   onResumeTitleChange: (title: string) => void;
   isSaved: boolean;
-  isPreviewVisible: boolean;
-  onTogglePreview: () => void;
   onLoadSample: () => void;
   onReset: () => void;
 }
@@ -22,8 +18,6 @@ export const Header: React.FC<HeaderProps> = ({
   resumeTitle,
   onResumeTitleChange,
   isSaved,
-  isPreviewVisible,
-  onTogglePreview,
   onLoadSample,
   onReset,
 }) => {
@@ -68,7 +62,7 @@ export const Header: React.FC<HeaderProps> = ({
             {isSaved ? (
               <>
                 <Check className="w-3.5 h-3.5 text-[#202020]" />
-                <span>Saved ✓</span>
+                <span>Saved</span>
               </>
             ) : (
               <span className="text-[#8A8A8A]">Saving...</span>
@@ -97,29 +91,8 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="hidden sm:inline">Reset</span>
           </button>
 
-          {/* Preview Toggle */}
-          <button
-            type="button"
-            onClick={onTogglePreview}
-            className={`inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 text-xs font-medium rounded-md border transition-colors ${
-              isPreviewVisible 
-                ? 'bg-[#E5E5E5] text-[#202020] border-[#D4D4D4]' 
-                : 'bg-white text-[#666666] hover:text-[#202020] border-[#D4D4D4] hover:bg-[#F5F5F5]'
-            }`}
-            title="Toggle Live Resume Preview"
-          >
-            {isPreviewVisible ? (
-              <>
-                <EyeOff className="w-3.5 h-3.5 text-[#666666] flex-shrink-0" />
-                <span className="hidden sm:inline">Hide Preview</span>
-              </>
-            ) : (
-              <>
-                <Eye className="w-3.5 h-3.5 text-[#666666] flex-shrink-0" />
-                <span className="hidden sm:inline">Preview</span>
-              </>
-            )}
-          </button>
+          {/* Sign-up */}
+        
 
         </div>
       </div>
